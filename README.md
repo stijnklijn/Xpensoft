@@ -76,3 +76,29 @@ dotnet run --project Xpensoft.Api
 ```
 
 The API is available on `http://localhost:5001`, and the OpenAPI document on `http://localhost:5001/openapi/v1.json`.
+
+## Frontend
+
+The frontend requires Node.js 26. If you use nvm, `nvm use` selects the right version. Run all commands below in the `frontend/` folder.
+
+### Install
+
+```
+npm ci
+```
+
+### Start
+
+```
+npm start
+```
+
+The application is available on `http://localhost:4200`.
+
+### Test
+
+```
+npm test
+```
+
+This keeps running and repeats the tests after every change. To run them once, use `npm test -- --watch=false`.
