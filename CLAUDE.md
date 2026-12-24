@@ -63,6 +63,10 @@ Xpensoft/
 - Format dates and amounts according to the chosen language: `en-GB` for English, `nl-NL` for Dutch. The currency belongs to the amount and never changes with the language.
 - Do not translate user data. Create default categories once, in the user's chosen language; after that they are ordinary user data.
 
+## Styling
+
+- Build mobile first: write base styles for small screens, and use `min-width` media queries for larger ones.
+
 ## Testing
 
 - Unit test logic that does not need a database, such as CSV parsing and categorization rules.
