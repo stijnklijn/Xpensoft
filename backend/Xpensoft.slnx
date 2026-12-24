@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Xpensoft.Api.Tests/Xpensoft.Api.Tests.csproj" />
+  <Project Path="Xpensoft.Api/Xpensoft.Api.csproj" />
+</Solution>
