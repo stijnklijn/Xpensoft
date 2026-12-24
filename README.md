@@ -46,3 +46,33 @@ docker compose down -v
 ```
 
 Start the database again to create an empty one.
+
+## Backend
+
+The backend requires the .NET 10 SDK. Run all commands below in the `backend/` folder.
+
+### Configure
+
+Restore the local tools:
+
+```
+dotnet tool restore
+```
+
+Store the connection string in the .NET user secrets, using the password from your `.env` file:
+
+```
+dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Database=xpensoft;Username=xpensoft;Password=<your password>" --project Xpensoft.Api
+```
+
+User secrets are stored outside the repository. If you change the database password, update this connection string as well.
+
+### Start
+
+Make sure the local database is running. The backend applies new migrations when it starts, and does not start if it cannot connect to the database.
+
+```
+dotnet run --project Xpensoft.Api
+```
+
+The API is available on `http://localhost:5001`, and the OpenAPI document on `http://localhost:5001/openapi/v1.json`.
