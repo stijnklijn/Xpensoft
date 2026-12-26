@@ -51,6 +51,7 @@ Xpensoft/
 - Generate the TypeScript types and services from that document with `ng-openapi-gen`, into `frontend/src/app/core/api/`.
 - Never edit generated files by hand. Regenerate them after every API change and keep them in version control.
 - Give every endpoint an explicit name, such as `[HttpPost("register", Name = "Register")]`; it determines the generated method name.
+- Call the API with the generated services, which return Promises, and use `async`/`await`. Only use Observables, through the generated functions in `core/api/fn/`, when a call needs them, such as cancelling the previous request while the user types.
 - Only write a custom frontend service when it adds something, such as state or caching, not to pass through a generated call.
 - Use `JsonNumberHandling.Strict`, so numbers are generated as `number` instead of `number | string`.
 - Do all calculations with monetary amounts in the backend; the frontend only displays them.
@@ -76,6 +77,7 @@ Xpensoft/
 - Run integration tests against a real PostgreSQL using Testcontainers, sharing one container per test run. Never use the EF Core in-memory provider or SQLite as a substitute.
 - Mock external systems only.
 - Use xUnit, and keep all tests in `Xpensoft.Api.Tests`: integration tests in `Integration/`, unit tests in `Unit/`, each with one folder per feature. Mark integration test classes with `[Collection<IntegrationTests>]`, so they share one database.
+- Name test methods as a sentence with underscores, such as `Email_in_use_is_rejected_regardless_of_case`. Helper methods in tests keep the normal C# naming.
 - In the frontend, only test components and services that contain real logic.
 - Do not write end-to-end tests for now.
 - Do not test simple DTOs, mappings, configuration or framework behavior, and do not add tests just to raise coverage.

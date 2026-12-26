@@ -46,7 +46,12 @@ builder.Services
     .AddJsonOptions(options => ConfigureJson(options.JsonSerializerOptions));
 builder.Services.ConfigureHttpJsonOptions(options => ConfigureJson(options.SerializerOptions));
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document, _, _) =>
+{
+    // Without a server address, the generated client calls the API on the address of the frontend itself.
+    document.Servers = null;
+    return Task.CompletedTask;
+}));
 
 var app = builder.Build();
 

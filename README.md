@@ -101,7 +101,17 @@ npm ci
 npm start
 ```
 
-The application is available on `http://localhost:4200`.
+The application is available on `http://localhost:4200`. It forwards all requests to `/api` to the backend on `http://localhost:5001`, so start the backend as well.
+
+### Regenerate the API client
+
+The code in `src/app/core/api/` is generated from the backend's OpenAPI document. Do not edit it by hand. After every change to the API, start the backend with the new code and run:
+
+```
+npm run generate-api
+```
+
+Commit the result together with the API change.
 
 ### Test
 
