@@ -24,4 +24,9 @@ public class UsersController(UsersService usersService) : ControllerBase
             ? TypedResults.Conflict(response)
             : TypedResults.BadRequest(response);
     }
+
+    // A POST request, because the address of a GET request often ends up in logs, including the email address.
+    [HttpPost("is-email-in-use", Name = "IsEmailInUse")]
+    public async Task<Ok<bool>> IsEmailInUse(IsEmailInUseRequest request) =>
+        TypedResults.Ok(await usersService.IsEmailInUseAsync(request.Email));
 }

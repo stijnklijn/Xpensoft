@@ -60,6 +60,9 @@ public partial class UsersService(UserManager<User> userManager, TimeProvider ti
             : Result.Failure([.. result.Errors.Select(ToErrorCode)]);
     }
 
+    public async Task<bool> IsEmailInUseAsync(string email) =>
+        await userManager.FindByNameAsync(email.Trim()) is not null;
+
     /// <summary>
     /// Checks what Identity does not check itself.
     /// </summary>
