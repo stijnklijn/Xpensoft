@@ -77,6 +77,14 @@ dotnet run --project Xpensoft.Api
 
 The API is available on `http://localhost:5001`, and the OpenAPI document on `http://localhost:5001/openapi/v1.json`.
 
+### Test
+
+The integration tests start their own temporary PostgreSQL database, so make sure Docker is running. They do not use the local database.
+
+```
+dotnet test
+```
+
 ## Frontend
 
 The frontend requires Node.js 26. If you use nvm, `nvm use` selects the right version. Run all commands below in the `frontend/` folder.

@@ -29,6 +29,8 @@ Xpensoft/
 
 - Organize code by feature, not by technical layer: keep a feature's endpoints, logic and DTOs together.
 - Use the same feature names in backend and frontend.
+- Give each backend feature one controller and one service, both named after the feature, such as `UsersController` and `UsersService`. The controller only handles HTTP; all logic belongs in the service. Do not add interfaces or repositories for them.
+- Let service methods return expected errors as error codes in a `Result`, or a `Result<T>` when they also return data. The controller chooses the matching status code. Only throw exceptions for unexpected situations.
 - Keep the backend in a single project; do not split it into Domain, Application and Infrastructure projects.
 - Create folders only when they are needed.
 
@@ -45,10 +47,10 @@ Xpensoft/
 
 ## API contract
 
-- The backend is the source of truth: write C# DTOs and endpoints by hand, and generate the OpenAPI document from them with `Microsoft.AspNetCore.OpenApi`.
+- The backend is the source of truth: write C# DTOs and controllers by hand, and generate the OpenAPI document from them with `Microsoft.AspNetCore.OpenApi`.
 - Generate the TypeScript types and services from that document with `ng-openapi-gen`, into `frontend/src/app/core/api/`.
 - Never edit generated files by hand. Regenerate them after every API change and keep them in version control.
-- Give every endpoint an explicit name with `.WithName(...)`; it determines the generated method name.
+- Give every endpoint an explicit name, such as `[HttpPost("register", Name = "Register")]`; it determines the generated method name.
 - Only write a custom frontend service when it adds something, such as state or caching, not to pass through a generated call.
 - Use `JsonNumberHandling.Strict`, so numbers are generated as `number` instead of `number | string`.
 - Do all calculations with monetary amounts in the backend; the frontend only displays them.
@@ -73,7 +75,7 @@ Xpensoft/
 - Integration test everything that touches the database, through the HTTP endpoints with `WebApplicationFactory`.
 - Run integration tests against a real PostgreSQL using Testcontainers, sharing one container per test run. Never use the EF Core in-memory provider or SQLite as a substitute.
 - Mock external systems only.
-- Use xUnit, and keep unit and integration tests together in `Xpensoft.Api.Tests`.
+- Use xUnit, and keep all tests in `Xpensoft.Api.Tests`: integration tests in `Integration/`, unit tests in `Unit/`, each with one folder per feature. Mark integration test classes with `[Collection<IntegrationTests>]`, so they share one database.
 - In the frontend, only test components and services that contain real logic.
 - Do not write end-to-end tests for now.
 - Do not test simple DTOs, mappings, configuration or framework behavior, and do not add tests just to raise coverage.

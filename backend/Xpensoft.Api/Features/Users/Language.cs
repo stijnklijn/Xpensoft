@@ -5,8 +5,8 @@ namespace Xpensoft.Api.Features.Users;
 public enum Language
 {
     [JsonStringEnumMemberName("en")]
-    En,
+    EN,
 
     [JsonStringEnumMemberName("nl")]
-    Nl,
+    NL,
 }
