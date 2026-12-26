@@ -1,0 +1,34 @@
+<header class="panel">
+  <svg
+    class="decoration"
+    viewBox="0 0 64 64"
+    fill="none"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path class="left" d="M15 16 27 32 15 48" />
+    <path class="right" d="M49 16 37 32 49 48" />
+  </svg>
+
+  <app-brand />
+
+  <ul class="benefits" *transloco="let t; prefix: 'guestLayout.benefits'">
+    @for (benefit of benefits; track benefit.key) {
+      <li>
+        <span class="tile"><mat-icon [svgIcon]="benefit.icon" /></span>
+        <div>
+          <strong>{{ t(benefit.key + '.title') }}</strong>
+          <p>{{ t(benefit.key + '.text') }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</header>
+
+<app-language-menu />
+
+<main>
+  <router-outlet />
+</main>

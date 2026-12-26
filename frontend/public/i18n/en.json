@@ -1,1 +1,32 @@
-{}
+{
+  "app": {
+    "tagline": "Stay on top of your money"
+  },
+  "language": {
+    "menu": "Language: {{ language }}",
+    "en": "English",
+    "nl": "Nederlands"
+  },
+  "guestLayout": {
+    "benefits": {
+      "simplicity": {
+        "title": "Simplicity",
+        "text": "Create categories and easily add new transactions to the right one."
+      },
+      "overview": {
+        "title": "Overview",
+        "text": "See your income and expenses at any time."
+      },
+      "analysis": {
+        "title": "Analysis",
+        "text": "View detailed analyses of your transactions."
+      }
+    }
+  },
+  "users": {
+    "register": {
+      "title": "Register",
+      "subtitle": "Enter your details to get started."
+    }
+  }
+}

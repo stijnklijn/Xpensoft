@@ -9,6 +9,7 @@ import {
 import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
+import { provideIcons } from './core/icons';
 import { FALLBACK_LANGUAGE, LANGUAGES, LanguageService } from './core/language/language-service';
 import { TranslationLoader } from './core/language/translation-loader';
 
@@ -17,6 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(),
+    provideIcons(),
     provideTransloco({
       config: {
         availableLangs: [...LANGUAGES],

@@ -1,1 +1,32 @@
-{}
+{
+  "app": {
+    "tagline": "Grip op je geldzaken"
+  },
+  "language": {
+    "menu": "Taal: {{ language }}",
+    "en": "English",
+    "nl": "Nederlands"
+  },
+  "guestLayout": {
+    "benefits": {
+      "simplicity": {
+        "title": "Eenvoud",
+        "text": "Maak rubrieken aan en voeg eenvoudig nieuwe transacties toe onder de juiste rubriek."
+      },
+      "overview": {
+        "title": "Overzicht",
+        "text": "Op elk moment inzicht in je inkomsten en uitgaven."
+      },
+      "analysis": {
+        "title": "Analyse",
+        "text": "Bekijk gedetailleerde analyses van je transacties."
+      }
+    }
+  },
+  "users": {
+    "register": {
+      "title": "Registreren",
+      "subtitle": "Vul je gegevens in om te beginnen."
+    }
+  }
+}

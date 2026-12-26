@@ -1,0 +1,33 @@
+<ng-container *transloco="let t">
+  @let active = languageService.language();
+
+  <button
+    type="button"
+    class="trigger"
+    [matMenuTriggerFor]="menu"
+    [attr.aria-label]="t('language.menu', { language: t('language.' + active) })"
+  >
+    <img class="flag" [src]="'flags/' + active + '.svg'" alt="" />
+    <mat-icon svgIcon="keyboard_arrow_down" />
+  </button>
+
+  <mat-menu #menu xPosition="before">
+    @for (language of languages; track language) {
+      <button
+        mat-menu-item
+        role="menuitemradio"
+        [attr.aria-checked]="language === active"
+        [attr.lang]="language"
+        (click)="languageService.choose(language)"
+      >
+        <img matMenuItemIcon class="flag" [src]="'flags/' + language + '.svg'" alt="" />
+        <span class="item">
+          {{ t('language.' + language) }}
+          @if (language === active) {
+            <mat-icon svgIcon="check" />
+          }
+        </span>
+      </button>
+    }
+  </mat-menu>
+</ng-container>
