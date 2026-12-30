@@ -1,5 +1,9 @@
+@use '@angular/cdk';
 @use '@angular/material' as mat;
 @use './theme-colors' as theme-colors;
+
+// Defines the class cdk-visually-hidden, for text that is only meant for screen readers.
+@include cdk.a11y-visually-hidden();
 
 html {
   height: 100%;

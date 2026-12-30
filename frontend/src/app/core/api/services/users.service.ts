@@ -9,6 +9,8 @@ import { BaseService } from '../base-service';
 import { ApiConfiguration } from '../api-configuration';
 import { StrictHttpResponse } from '../strict-http-response';
 
+import { isEmailInUse } from '../fn/users/is-email-in-use';
+import { IsEmailInUse$Params } from '../fn/users/is-email-in-use';
 import { register } from '../fn/users/register';
 import { Register$Params } from '../fn/users/register';
 
@@ -41,6 +43,31 @@ export class UsersService extends BaseService {
   register(params: Register$Params, context?: HttpContext): Promise<void> {
     const resp = this.register$Response(params, context);
     return resp.then((r: StrictHttpResponse<void>): void => r.body);
+  }
+
+  /** Path part for operation `isEmailInUse()` */
+  static readonly IsEmailInUsePath = '/api/users/is-email-in-use';
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `isEmailInUse()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  isEmailInUse$Response(params: IsEmailInUse$Params, context?: HttpContext): Promise<StrictHttpResponse<boolean>> {
+    const obs = isEmailInUse(this.http, this.rootUrl, params, context);
+    return firstValueFrom(obs);
+  }
+
+  /**
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `isEmailInUse$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  isEmailInUse(params: IsEmailInUse$Params, context?: HttpContext): Promise<boolean> {
+    const resp = this.isEmailInUse$Response(params, context);
+    return resp.then((r: StrictHttpResponse<boolean>): boolean => r.body);
   }
 
 }

@@ -9,6 +9,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'register',
+        title: 'users.register.title',
         loadComponent: () => import('./features/users/register/register').then((m) => m.Register),
       },
     ],

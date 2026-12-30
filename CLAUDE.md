@@ -56,6 +56,10 @@ Xpensoft/
 - Use `JsonNumberHandling.Strict`, so numbers are generated as `number` instead of `number | string`.
 - Do all calculations with monetary amounts in the backend; the frontend only displays them.
 
+## Forms
+
+- Build forms with Signal Forms (`@angular/forms/signals`), not with Reactive Forms or template-driven forms.
+
 ## Internationalization
 
 - The user can choose the UI language: English or Dutch. English is the fallback.

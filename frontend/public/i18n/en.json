@@ -26,7 +26,42 @@
   "users": {
     "register": {
       "title": "Register",
-      "subtitle": "Enter your details to get started."
+      "subtitle": "Enter your details to get started.",
+      "firstName": "First name",
+      "email": "Email address",
+      "password": "Password",
+      "repeatedPassword": "Repeat password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "requirements": {
+        "title": "Password requirements",
+        "length": "At least 12 characters",
+        "uppercase": "A capital letter",
+        "lowercase": "A lowercase letter",
+        "digit": "A digit",
+        "symbol": "A symbol",
+        "met": "(met)"
+      },
+      "submit": "Register",
+      "submitting": "Registering…",
+      "failed": "Registration failed. Enter your password twice again and try once more.",
+      "confirmation": {
+        "title": "Registration complete",
+        "beforeLink": "You can now",
+        "link": "log in",
+        "afterLink": "with {{ email }}."
+      }
+    }
+  },
+  "errors": {
+    "users": {
+      "first_name_required": "Enter your first name",
+      "first_name_too_long": "Your first name can have at most 50 characters",
+      "email_invalid": "Enter a valid email address",
+      "email_in_use": "An account with this email address already exists",
+      "password_invalid": "Your password does not meet all requirements yet",
+      "password_too_long": "Your password can have at most 128 characters",
+      "passwords_do_not_match": "The passwords do not match"
     }
   }
 }
