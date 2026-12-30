@@ -1,1 +1,67 @@
-{}
+{
+  "app": {
+    "tagline": "Grip op je geldzaken"
+  },
+  "language": {
+    "menu": "Taal: {{ language }}",
+    "en": "English",
+    "nl": "Nederlands"
+  },
+  "guestLayout": {
+    "benefits": {
+      "simplicity": {
+        "title": "Eenvoud",
+        "text": "Maak rubrieken aan en voeg eenvoudig nieuwe transacties toe onder de juiste rubriek."
+      },
+      "overview": {
+        "title": "Overzicht",
+        "text": "Op elk moment inzicht in je inkomsten en uitgaven."
+      },
+      "analysis": {
+        "title": "Analyse",
+        "text": "Bekijk gedetailleerde analyses van je transacties."
+      }
+    }
+  },
+  "users": {
+    "register": {
+      "title": "Registreren",
+      "subtitle": "Vul je gegevens in om te beginnen.",
+      "firstName": "Voornaam",
+      "email": "E-mailadres",
+      "password": "Wachtwoord",
+      "repeatedPassword": "Herhaal wachtwoord",
+      "showPassword": "Toon wachtwoord",
+      "hidePassword": "Verberg wachtwoord",
+      "requirements": {
+        "title": "Eisen aan je wachtwoord",
+        "length": "Minimaal 12 tekens",
+        "uppercase": "Een hoofdletter",
+        "lowercase": "Een kleine letter",
+        "digit": "Een cijfer",
+        "symbol": "Een symbool",
+        "met": "(voldaan)"
+      },
+      "submit": "Registreren",
+      "submitting": "Bezig met registreren…",
+      "failed": "Registratie mislukt. Vul je wachtwoord twee keer opnieuw in en probeer het nog eens.",
+      "confirmation": {
+        "title": "Registratie voltooid",
+        "beforeLink": "Je kunt nu",
+        "link": "inloggen",
+        "afterLink": "met {{ email }}."
+      }
+    }
+  },
+  "errors": {
+    "users": {
+      "first_name_required": "Vul je voornaam in",
+      "first_name_too_long": "Je voornaam mag maximaal 50 tekens hebben",
+      "email_invalid": "Vul een geldig e-mailadres in",
+      "email_in_use": "Er bestaat al een account met dit e-mailadres",
+      "password_invalid": "Je wachtwoord voldoet nog niet aan alle eisen",
+      "password_too_long": "Je wachtwoord mag maximaal 128 tekens hebben",
+      "passwords_do_not_match": "De wachtwoorden zijn niet gelijk"
+    }
+  }
+}

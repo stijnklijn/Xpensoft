@@ -1,0 +1,95 @@
+<ng-container *transloco="let t; prefix: 'users.register'">
+  @if (registeredEmail(); as email) {
+    <h1 tabindex="-1">
+      <mat-icon svgIcon="check_circle" />
+      {{ t('confirmation.title') }}
+    </h1>
+    <p class="subtitle">
+      {{ t('confirmation.beforeLink') }}
+      <!-- TODO: Link to the login page once it exists. -->
+      <a>{{ t('confirmation.link') }}</a>
+      {{ t('confirmation.afterLink', { email }) }}
+    </p>
+  } @else {
+    <h1>{{ t('title') }}</h1>
+    <p class="subtitle">{{ t('subtitle') }}</p>
+
+    <form [formRoot]="form">
+      @if (failed()) {
+        <p class="failure" role="alert" tabindex="-1">{{ t('failed') }}</p>
+      }
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ t('firstName') }}</mat-label>
+        <input matInput id="firstName" [formField]="form.firstName" autocomplete="given-name" />
+        @if (form.firstName().errors()[0]; as error) {
+          <mat-error>{{ 'errors.' + error.kind | transloco }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ t('email') }}</mat-label>
+        <input matInput type="email" id="email" [formField]="form.email" autocomplete="email" />
+        @if (form.email().errors()[0]; as error) {
+          <mat-error>{{ 'errors.' + error.kind | transloco }}</mat-error>
+        }
+      </mat-form-field>
+
+      @for (field of passwordFields; track field.name) {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t(field.name) }}</mat-label>
+          <input
+            matInput
+            [type]="field.visible() ? 'text' : 'password'"
+            [id]="field.name"
+            [formField]="field.field"
+            autocomplete="new-password"
+            aria-describedby="password-requirements"
+          />
+          <button
+            matIconButton
+            matSuffix
+            type="button"
+            [attr.aria-label]="t(field.visible() ? 'hidePassword' : 'showPassword')"
+            (click)="field.visible.set(!field.visible())"
+          >
+            <mat-icon [svgIcon]="field.visible() ? 'visibility_off' : 'visibility'" />
+          </button>
+          @if (field.field().errors()[0]; as error) {
+            <mat-error>{{ 'errors.' + error.kind | transloco }}</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <div class="requirements" id="password-requirements">
+        <p>{{ t('requirements.title') }}</p>
+        <ul>
+          @for (requirement of requirements(); track requirement.key) {
+            <li [class.met]="requirement.met">
+              <mat-icon [svgIcon]="requirement.met ? 'check' : 'circle'" />
+              {{ t('requirements.' + requirement.key) }}
+              @if (requirement.met) {
+                <span class="cdk-visually-hidden">{{ t('requirements.met') }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+
+      <button
+        matButton="filled"
+        [disabled]="form().invalid() || form().submitting()"
+        [disabledInteractive]="form().submitting()"
+      >
+        @if (form().submitting()) {
+          <span class="progress">
+            <mat-spinner diameter="20" />
+            {{ t('submitting') }}
+          </span>
+        } @else {
+          {{ t('submit') }}
+        }
+      </button>
+    </form>
+  }
+</ng-container>

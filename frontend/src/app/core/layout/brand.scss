@@ -1,0 +1,54 @@
+@use 'sass:map';
+@use '../../../theme-colors' as theme-colors;
+
+:host {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 0.28em;
+  line-height: 1;
+}
+
+// With this size, the X in the logo is as tall as the X in the name.
+.logo {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.background {
+  fill: var(--mat-sys-on-primary);
+}
+
+.left {
+  stroke: var(--mat-sys-primary);
+}
+
+.right {
+  stroke: map.get(theme-colors.$primary-palette, 50);
+}
+
+.name {
+  // Capitals sit slightly above the middle of the line, so this aligns the X with the logo.
+  position: relative;
+  top: 0.024em;
+  color: var(--mat-sys-on-primary);
+  font-weight: 800;
+}
+
+.line {
+  grid-column: 1 / -1;
+  height: max(1px, 0.028em);
+  margin: max(6px, 0.17em) 0 max(5px, 0.12em);
+  background-color: map.get(theme-colors.$primary-palette, 60);
+}
+
+.tagline {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: map.get(theme-colors.$primary-palette, 90);
+  font-size: max(16px, 0.42em);
+  font-weight: 600;
+  line-height: 1.3;
+}

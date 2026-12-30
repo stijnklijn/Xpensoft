@@ -1,5 +1,9 @@
+@use '@angular/cdk';
 @use '@angular/material' as mat;
 @use './theme-colors' as theme-colors;
+
+// Defines the class cdk-visually-hidden, for text that is only meant for screen readers.
+@include cdk.a11y-visually-hidden();
 
 html {
   height: 100%;
@@ -13,22 +17,46 @@ html {
       ),
       typography: (
         plain-family: (
+          'Nunito Variable',
           system-ui,
           sans-serif,
         ),
         brand-family: (
+          'Nunito Variable',
           system-ui,
           sans-serif,
         ),
+        medium-weight: 700,
       ),
       density: 0,
     )
   );
 
-  // Material uses a lighter tone of the palette by default.
+  // By default, Material uses a lighter primary colour and a light purple surface.
   @include mat.theme-overrides(
     (
       primary: #1907a5,
+      surface: #fff,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 12px,
+    )
+  );
+
+  @include mat.menu-overrides(
+    (
+      container-color: var(--mat-sys-surface),
+      container-shape: 12px,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-height: 48px,
+      filled-container-shape: 12px,
     )
   );
 }
